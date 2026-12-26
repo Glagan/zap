@@ -1,11 +1,11 @@
 <script lang="ts">
-	import notifications from '$lib/stores/zap.js';
-	import wrappers from '$lib/stores/wrappers.js';
-	import Notification from '$lib/components/Notification.svelte';
-	import zapOptions from '$lib/stores/zapOptions.js';
+	import notifications from '#lib/stores/zap.js';
+	import wrappers from '#lib/stores/wrappers.js';
+	import Notification from '#lib/components/Notification.svelte';
+	import zapOptions from '#lib/stores/zapOptions.js';
 </script>
 
-{#each $wrappers as wrapper}
+{#each $wrappers as wrapper (wrapper)}
 	{@const positionNotifications = $notifications.filter(
 		(notification) => (notification.options?.position ?? $zapOptions.position) === wrapper
 	)}

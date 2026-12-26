@@ -1,8 +1,8 @@
 <script lang="ts">
-	import ZapContainer from '$lib/components/ZapContainer.svelte';
-	import zap from '$lib/stores/zap';
-	import type { NotificationContent, Options, Position, Theme, Type } from '$lib/types';
-	import deepAssign from '$lib/utils/deepAssign';
+	import ZapContainer from '#lib/components/ZapContainer.svelte';
+	import zap from '#lib/stores/zap.js';
+	import type { NotificationContent, Options, Position, Theme } from '#lib/types.js';
+	import deepAssign from '#lib/utils/deepAssign.js';
 	import '../app.css';
 
 	let type: Theme = 'success';
@@ -272,7 +272,7 @@
 			<p class="p-2">Click on the buttons to show example notifications.</p>
 			<div class="flex justify-around text-center mb-4">
 				<div class="corner">
-					{#each quickButtons as q}
+					{#each quickButtons as q (q.type)}
 						<button
 							class={`btn ${q.bg}`}
 							on:click={exampleNotification.bind(null, q.type, 'top-left')}
@@ -282,7 +282,7 @@
 					{/each}
 				</div>
 				<div class="corner">
-					{#each quickButtons as q}
+					{#each quickButtons as q (q.type)}
 						<button
 							class={`btn ${q.bg}`}
 							on:click={exampleNotification.bind(null, q.type, 'top-right')}
@@ -294,7 +294,7 @@
 			</div>
 			<div class="flex justify-around text-center mb-4">
 				<div class="corner">
-					{#each quickButtons as q}
+					{#each quickButtons as q (q.type)}
 						<button
 							class={`btn ${q.bg}`}
 							on:click={exampleNotification.bind(null, q.type, 'bottom-left')}
@@ -304,7 +304,7 @@
 					{/each}
 				</div>
 				<div class="corner">
-					{#each quickButtons as q}
+					{#each quickButtons as q (q.type)}
 						<button
 							class={`btn ${q.bg}`}
 							on:click={exampleNotification.bind(null, q.type, 'bottom-right')}

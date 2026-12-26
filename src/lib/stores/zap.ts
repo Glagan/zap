@@ -1,12 +1,16 @@
 import { get, writable } from 'svelte/store';
-import type { Notification, NotificationContent, Options, Theme } from '$lib/types.js';
+import type { Notification, NotificationContent, Options, Theme } from '#lib/types.js';
 import zapOptions from './zapOptions.js';
 import { wrappers } from './wrappers.js';
-import deepAssign from '$lib/utils/deepAssign.js';
+import deepAssign from '#lib/utils/deepAssign.js';
 
 export const notifications = (() => {
 	const notifications: Notification[] = [];
 	const { subscribe, set, update } = writable<Notification[]>(notifications);
+
+	// Notifications created in the same millisecond still need different ids
+	let lastId = 0;
+	const nextId = () => (lastId = Math.max(Date.now(), lastId + 1));
 
 	const create = (
 		theme: Theme,
@@ -71,7 +75,7 @@ export const notifications = (() => {
 		}
 
 		const notification = {
-			id: Date.now(),
+			id: nextId(),
 			theme,
 			...content,
 			options
@@ -85,7 +89,7 @@ export const notifications = (() => {
 
 	const push = (notification: Omit<Notification, 'id'>) => {
 		wrappers.make(notification.options?.position ?? get(zapOptions).position);
-		notifications.push({ id: Date.now(), ...notification });
+		notifications.push({ id: nextId(), ...notification });
 		set(notifications);
 		return notification;
 	};

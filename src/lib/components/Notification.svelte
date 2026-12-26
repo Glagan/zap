@@ -1,8 +1,8 @@
 <script lang="ts">
 	import Minimark from '@glagan/minimark';
 	import '@glagan/minimark/minimark.css';
-	import notifications from '$lib/stores/zap.js';
-	import type { Notification, Options } from '$lib/types.js';
+	import notifications from '#lib/stores/zap.js';
+	import type { Notification, Options } from '#lib/types.js';
 	import '../zap.css';
 
 	export let notification: Notification;
@@ -113,16 +113,16 @@
 	style={inserting
 		? `animation-name: ${
 				options.insertAnimation ? options.insertAnimation.name : undefined
-		  }; animation-duration: ${
+			}; animation-duration: ${
 				options.insertAnimation ? options.insertAnimation.duration : undefined
-		  }ms`
+			}ms`
 		: addRemoveClass
-		? `animation-name: ${
-				options.removeAnimation ? options.removeAnimation.name : undefined
-		  }; animation-duration: ${
-				options.removeAnimation ? options.removeAnimation.duration : undefined
-		  }ms`
-		: undefined}
+			? `animation-name: ${
+					options.removeAnimation ? options.removeAnimation.name : undefined
+				}; animation-duration: ${
+					options.removeAnimation ? options.removeAnimation.duration : undefined
+				}ms`
+			: undefined}
 	title={options.closeOnClick ? 'Click to close.' : undefined}
 	on:animationend={onAnimation}
 	on:click={options.closeOnClick ? destroy.bind(null, true) : undefined}
@@ -163,13 +163,13 @@
 	{/if}
 	{#if notification.buttons && notification.buttons.length > 0}
 		<div class="zap-buttons">
-			{#each notification.buttons as button}
+			{#each notification.buttons as button, index (index)}
 				<Minimark
 					tag="button"
 					text={button.value}
 					class={`zap-button zap-${button.type}`}
 					disabled={buttonsDisabled}
-					on:click={button.onClick ? button.onClick.bind(null, notification) : undefined}
+					on:click={() => button.onClick?.(notification)}
 				/>
 			{/each}
 		</div>
