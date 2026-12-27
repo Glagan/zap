@@ -1,61 +1,90 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
 
-.corner {
-	@apply transition opacity-80 hover:opacity-100;
+/* Keep the Tailwind 3 defaults for borders, form controls and button cursors */
+@layer base {
+	*,
+	::after,
+	::before,
+	::backdrop,
+	::file-selector-button {
+		border-color: var(--color-gray-200, currentcolor);
+	}
+
+	input,
+	textarea {
+		background-color: field;
+	}
+
+	select {
+		background-color: #efefef;
+	}
+
+	::placeholder {
+		color: var(--color-gray-400);
+	}
+
+	button:not(:disabled),
+	[role='button']:not(:disabled) {
+		cursor: pointer;
+	}
 }
 
-label {
-	@apply block;
-}
+@layer components {
+	.corner {
+		@apply transition opacity-80 hover:opacity-100;
+	}
 
-select,
-textarea,
-input {
-	@apply border border-gray-400 rounded-md p-1 text-gray-800;
-}
+	label {
+		@apply block;
+	}
 
-textarea {
-	@apply w-full;
-}
+	select,
+	textarea,
+	input {
+		@apply border border-gray-400 rounded-md p-1 text-gray-800;
+	}
 
-select,
-textarea,
-input {
-	@apply w-full transition focus:outline-none focus:border-blue-800 focus:ring focus:ring-blue-800;
-}
+	textarea {
+		@apply w-full;
+	}
 
-.btn {
-	@apply p-2 mt-2 mr-2 rounded-md border transition focus:outline-none focus:border-blue-800 focus:ring focus:ring-blue-800;
-}
+	select,
+	textarea,
+	input {
+		@apply w-full transition focus:outline-hidden focus:border-blue-800 focus:ring-3 focus:ring-blue-800;
+	}
 
-button:last-of-type {
-	@apply mr-0;
-}
+	.btn {
+		@apply p-2 mt-2 mr-2 rounded-md border transition focus:outline-hidden focus:border-blue-800 focus:ring-3 focus:ring-blue-800;
+	}
 
-.display {
-	@apply text-lg transition w-full p-3 rounded-md bg-green-600 border border-green-800 text-white focus:bg-green-500 focus:outline-none focus:border-white focus:ring focus:ring-white;
-}
+	button:last-of-type {
+		@apply mr-0;
+	}
 
-.toggle-path {
-	@apply border border-white bg-gray-200 w-9 h-5 rounded-full shadow-inner;
-	transition: all 0.3s ease-in-out;
-}
+	.display {
+		@apply text-lg transition w-full p-3 rounded-md bg-green-600 border border-green-800 text-white focus:bg-green-500 focus:outline-hidden focus:border-white focus:ring-3 focus:ring-white;
+	}
 
-.toggle-circle {
-	@apply absolute w-3.5 h-3.5 bg-white rounded-full shadow inset-y-0 left-0;
-	top: 0.2rem;
-	left: 0.25rem;
-	transition: all 0.3s ease-in-out;
-}
+	.toggle-path {
+		@apply border border-white bg-gray-200 w-9 h-5 rounded-full shadow-inner;
+		transition: all 0.3s ease-in-out;
+	}
 
-input[type='checkbox']:checked ~ .toggle-circle {
-	transform: translateX(100%);
-}
+	.toggle-circle {
+		@apply absolute w-3.5 h-3.5 bg-white rounded-full shadow-sm inset-y-0 left-0;
+		top: 0.2rem;
+		left: 0.25rem;
+		transition: all 0.3s ease-in-out;
+	}
 
-input[type='checkbox']:checked ~ .toggle-path {
-	@apply bg-blue-500 border-blue-600;
+	input[type='checkbox']:checked ~ .toggle-circle {
+		transform: translateX(100%);
+	}
+
+	input[type='checkbox']:checked ~ .toggle-path {
+		@apply bg-blue-500 border-blue-600;
+	}
 }
 
 .zap-custom {

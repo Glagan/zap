@@ -147,8 +147,8 @@
 
 .zap-notification {
 	flex-shrink: 0;
-	font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial,
-		sans-serif;
+	font-family:
+		'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
 	box-shadow: 1px 1px 3px black;
 	border-radius: 3px;
 	overflow: hidden;
@@ -216,7 +216,9 @@
 	height: 3px;
 	width: 100%;
 	background-color: #4dd0e1;
-	transition: height 0.4s ease-in-out, width 0s linear;
+	transition:
+		height 0.4s ease-in-out,
+		width 0s linear;
 }
 .zap-extinguish {
 	animation-duration: 1000ms;

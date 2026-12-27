@@ -1,10 +1,5 @@
 export type Position =
-	| 'top-left'
-	| 'top-center'
-	| 'top-right'
-	| 'bottom-left'
-	| 'bottom-center'
-	| 'bottom-right';
+	'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right';
 export type Theme = 'success' | 'info' | 'error' | 'warning' | 'message' | 'custom';
 
 export type Notification = {
@@ -52,8 +47,7 @@ export type AnimationDefinition<T> = {
 };
 
 export type eventCallback =
-	| ((notification: Notification) => unknown)
-	| ((notification: Notification) => Promise<unknown>);
+	((notification: Notification) => unknown) | ((notification: Notification) => Promise<unknown>);
 export type Events = {
 	onCreate?: eventCallback;
 	onDisplay?: eventCallback;

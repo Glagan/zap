@@ -1,8 +1,17 @@
+import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
-import type { UserConfig } from 'vite';
+import tailwindcss from '@tailwindcss/vite';
+import { sveltePreprocess } from 'svelte-preprocess';
+import { defineConfig } from 'vite';
 
-const config: UserConfig = {
-	plugins: [sveltekit()]
-};
-
-export default config;
+export default defineConfig({
+	plugins: [
+		tailwindcss(),
+		sveltekit({
+			// Consult https://github.com/sveltejs/svelte-preprocess
+			// for more information about preprocessors
+			preprocess: sveltePreprocess(),
+			adapter: adapter()
+		})
+	]
+});
